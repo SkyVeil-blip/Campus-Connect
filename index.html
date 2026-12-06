@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>CampusLoop — College Event Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#faf9f6;--white:#fff;--ink:#1a1c1a;--muted:#596360;--teal:#005c55;--teal2:#0f766e;--mint:#d9e5e2;--line:#d3d8d5;--wash:#f4f3f1;--orange:#9d4300;--peach:#ffede6;--red:#ba1a1a;--shadow:0 12px 34px #233a3210;--sans:'Work Sans',sans-serif;--display:Outfit,sans-serif;--mono:'JetBrains Mono',monospace}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.shell{max-width:1240px;margin:auto;padding:0 26px}.topbar{height:76px;position:sticky;top:0;z-index:5;background:#faf9f6ed;backdrop-filter:blur(14px);border-bottom:1px solid #d3d8d599}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font:700 21px var(--display);white-space:nowrap}.brandmark{width:38px;height:38px;border-radius:50%;background:var(--teal);color:white;display:grid;place-items:center;font-size:19px}.nav-search{position:relative;max-width:420px;flex:1}.nav-search input{width:100%;border:1px solid var(--line);border-radius:30px;padding:11px 16px 11px 42px;background:var(--wash);outline:0}.nav-search:before{content:'⌕';position:absolute;left:16px;top:4px;color:var(--muted);font-size:24px}.nav-actions{display:flex;align-items:center;gap:10px}.select-pill,.user-pill{border:1px solid var(--line);border-radius:30px;background:white;padding:9px 13px;color:var(--ink)}.user-pill{font:12px var(--mono);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wrap{padding-top:34px;padding-bottom:64px}.hero{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,.8fr);gap:20px}.hero-main{min-height:290px;padding:32px;border-radius:17px;color:white;background:linear-gradient(115deg,#003b36,#08766c);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.hero-main:after{content:'✳';position:absolute;right:7%;top:-47px;font-size:270px;color:#ffffff12;line-height:1}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#b4e1d9}.hero h1{font:700 clamp(30px,4vw,46px)/1.08 var(--display);max-width:640px;margin:12px 0}.hero p{color:#d1e5df;max-width:560px;margin:0}.hero-foot{display:flex;align-items:center;gap:16px;margin-top:26px;position:relative;z-index:1}.hero-side{background:var(--wash);border:1px solid var(--line);border-radius:17px;padding:25px;display:flex;flex-direction:column;justify-content:space-between}.hero-side h2{font:600 23px var(--display);margin:8px 0}.hero-side p{color:var(--muted);font-size:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:white;border:1px solid #e4e6e3;border-radius:12px;padding:13px}.stat small{display:block;color:var(--muted)}.stat strong{font:600 24px var(--display)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:39px 0 16px}.section-head h2{font:600 25px var(--display);margin:0}.section-head p{color:var(--muted);margin:3px 0 0;font-size:14px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:30px;padding:10px 17px;background:var(--teal);color:white;font-weight:600;transition:background .12s,transform .12s}.btn:hover{background:var(--teal2);transform:translateY(-1px)}.btn.secondary{background:white;color:var(--teal);border:1px solid var(--line)}.btn.secondary:hover{background:var(--mint)}.btn:disabled{opacity:.55;cursor:wait;transform:none}.filters{display:flex;gap:8px;overflow:auto;padding:1px 0 15px}.filter{border:1px solid transparent;border-radius:30px;background:transparent;color:var(--muted);padding:8px 15px;white-space:nowrap}.filter.active{background:var(--teal);color:white}.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.event-card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 9px #233a3207;transition:transform .16s,box-shadow .16s}.event-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.event-art{height:112px;padding:16px;display:flex;align-items:end;background:linear-gradient(135deg,#d9e5e2,#b7d3cc);color:var(--teal);font:600 21px var(--display);position:relative;overflow:hidden}.event-art:after{content:'✳';position:absolute;right:17px;top:-25px;font-size:130px;color:#ffffff75}.event-card:nth-child(3n+2) .event-art{background:linear-gradient(135deg,#ffe9d5,#f5c99e);color:#733b12}.event-card:nth-child(3n) .event-art{background:linear-gradient(135deg,#e5dcf2,#c7b5df);color:#563978}.event-body{padding:17px}.tag{display:inline-flex;border-radius:20px;background:var(--mint);color:var(--teal);font-size:11px;font-weight:700;padding:4px 9px}.event-body h3{font:600 20px/1.2 var(--display);margin:10px 0 7px;overflow-wrap:anywhere}.event-body p{font-size:13px;color:var(--muted);margin:0 0 13px}.event-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font:11px var(--mono);padding-top:12px;border-top:1px solid #eceeeb}.event-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.event-bottom .btn{padding:8px 13px;font-size:13px}.status{color:var(--orange);font-size:11px;font-weight:700;text-transform:capitalize}.empty{grid-column:1/-1;text-align:center;background:white;border:1px dashed var(--line);border-radius:15px;padding:48px 18px;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;margin-top:24px}.panel h2{font:600 22px var(--display);margin:0 0 16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid #eceeeb}th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:var(--muted)}.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:11px;background:white;outline:0}.field input:focus,.field select:focus,.select-pill:focus{border-color:var(--teal);box-shadow:0 0 0 3px #005c5518}.help{font-size:12px;color:var(--muted)}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#1a1c1a;color:white;border-radius:30px;padding:11px 18px;opacity:0;pointer-events:none;transition:.2s;z-index:10;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}.loading{color:var(--muted);padding:28px}.hide{display:none!important}
+    @media(max-width:850px){.hero{grid-template-columns:1fr}.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-search{display:none}.hero-side{gap:20px}}
+    @media(max-width:560px){.shell{padding:0 16px}.topbar{height:66px}.brand{font-size:18px}.brandmark{width:34px;height:34px}.user-pill{display:none}.wrap{padding-top:22px}.hero-main{padding:23px;min-height:270px}.hero-side{padding:20px}.section-head{align-items:start;flex-direction:column;margin-top:30px}.event-grid{grid-template-columns:1fr}.event-art{height:95px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero-foot{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="shell nav">
+    <a class="brand" href="/"><span class="brandmark">✳</span>CampusLoop</a>
+    <label class="nav-search"><input id="search" type="search" placeholder="Search campus events…" aria-label="Search campus events"></label>
+    <div class="nav-actions"><select class="select-pill" id="role" aria-label="Select view"><option value="student">Student</option><option value="organizer">Organizer</option><option value="admin">Admin</option></select><span class="user-pill" id="user-display" title="Your database user ID">Set your ID</span></div>
+  </div></header>
+
+  <main class="shell wrap">
+    <section class="hero">
+      <div class="hero-main"><div><span class="eyebrow">Your campus, in the loop</span><h1 id="hero-title">Find your next campus moment.</h1><p id="hero-copy">Discover events, meet your people, and save a seat for what’s next.</p></div><div class="hero-foot"><button class="btn" id="hero-action">Browse events ↓</button><span class="eyebrow">Made for campus life</span></div></div>
+      <aside class="hero-side"><div><span class="eyebrow" style="color:var(--teal)">Campus pulse</span><h2 id="side-title">A little something for everyone.</h2><p id="side-copy">Your next favorite memory might be one RSVP away.</p></div><div class="stats"><div class="stat"><small>Events</small><strong id="event-total">—</strong></div><div class="stat"><small>My RSVPs</small><strong id="rsvp-total">—</strong></div></div></aside>
+    </section>
+
+    <section id="student-view">
+      <div class="section-head"><div><h2>Explore events</h2><p>Find a room, a crowd, and something worth showing up for.</p></div><div class="actions"><button class="btn secondary" id="edit-id">Set my user ID</button><button class="btn secondary" id="my-rsvps">My registrations</button></div></div>
+      <div class="filters" id="filters"><button class="filter active" data-filter="all">All events</button><button class="filter" data-filter="upcoming">Upcoming</button><button class="filter" data-filter="open">Open</button><button class="filter" data-filter="closed">Closed</button></div>
+      <div class="event-grid" id="events"><div class="loading">Loading events…</div></div>
+      <section class="panel hide" id="my-panel"><h2>My registrations</h2><div id="my-list"></div></section>
+    </section>
+
+    <section class="hide" id="organizer-view">
+      <div class="section-head"><div><h2>Organizer hub</h2><p>Publish campus events and keep an eye on your attendee list.</p></div></div>
+      <section class="panel"><h2>Create an event</h2><p class="help">Your database stores a title, capacity, status, and organizer. Add a date or description to the database schema if you want to show those here.</p><form class="form-grid" id="create-form"><div class="field full"><label for="event-title">Event title</label><input id="event-title" required maxlength="120" placeholder="e.g. Spring Design Social"></div><div class="field"><label for="event-capacity">Capacity</label><input id="event-capacity" type="number" min="1" placeholder="No limit"></div><div class="field"><label for="event-status">Status</label><select id="event-status"><option value="upcoming">Upcoming</option><option value="open">Open</option><option value="closed">Closed</option></select></div><div class="field full"><button class="btn" type="submit">Publish event</button></div></form></section>
+      <section class="panel"><h2>Your events</h2><div id="organizer-events" class="event-grid"><div class="loading">Loading your events…</div></div></section>
+      <section class="panel hide" id="attendees-panel"><h2 id="attendees-title">Attendees</h2><div id="attendees-list"></div></section>
+    </section>
+
+    <section class="hide" id="admin-view">
+      <div class="section-head"><div><h2>Campus reports</h2><p>A quick read on the events currently listed in CampusLoop.</p></div><button class="btn secondary" id="refresh-report">Refresh report</button></div>
+      <div class="event-grid" id="report-stats"></div><section class="panel"><h2>Event overview</h2><div id="report-list" class="table-wrap"></div></section>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      const API = '/api';
+      const $ = (id) => document.getElementById(id);
+      let events = [];
+      let registrations = [];
+      let filter = 'all';
+      let query = '';
+      let role = localStorage.getItem('campusloop-role') || 'student';
+      let userId = localStorage.getItem('campusloop-user-id') || '';
+      let toastTimer;
+
+      function toast(message) {
+        const node = $('toast'); node.textContent = message; node.classList.add('show');
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => node.classList.remove('show'), 2800);
+      }
+      async function api(path, options = {}) {
+        const response = await fetch(API + path, { ...options, headers: { 'Content-Type': 'application/json', ...(options.headers || {}) } });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(body.error || `Request failed (${response.status})`);
+        return body;
+      }
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      }
+      function setUserId() {
+        const value = window.prompt('Enter your user UUID from the users table:', userId);
+        if (value === null) return;
+        userId = value.trim();
+        if (userId) localStorage.setItem('campusloop-user-id', userId); else localStorage.removeItem('campusloop-user-id');
+        updateIdentity(); loadAll();
+      }
+      function updateIdentity() {
+        $('user-display').textContent = userId ? userId : 'Set your ID';
+        $('user-display').title = userId || 'Add a user UUID to register for events';
+      }
+      function toggleRole(next) {
+        role = next; localStorage.setItem('campusloop-role', role);
+        $('student-view').classList.toggle('hide', role !== 'student');
+        $('organizer-view').classList.toggle('hide', role !== 'organizer');
+        $('admin-view').classList.toggle('hide', role !== 'admin');
+        $('hero-title').textContent = role === 'organizer' ? 'Make something happen on campus.' : role === 'admin' ? 'See the campus at a glance.' : 'Find your next campus moment.';
+        $('hero-copy').textContent = role === 'organizer' ? 'Bring people together. Publish your next event and welcome your campus.' : role === 'admin' ? 'A clear snapshot of the events happening across your campus.' : 'Discover events, meet your people, and save a seat for what’s next.';
+        $('side-title').textContent = role === 'organizer' ? 'Your next great event starts here.' : role === 'admin' ? 'Good things are happening.' : 'A little something for everyone.';
+        $('side-copy').textContent = role === 'organizer' ? 'Publish an event and invite your campus in.' : role === 'admin' ? 'Track the event lineup and campus activity.' : 'Your next favorite memory might be one RSVP away.';
+        loadAll();
+      }
+      async function loadEvents() {
+        try { events = await api('/events'); renderEvents(); renderOrganizerEvents(); renderReport(); }
+        catch (error) { $('events').innerHTML = `<div class="empty">${escapeHtml(error.message)}<br><small>Check that the Flask app and database are available.</small></div>`; $('organizer-events').innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`; }
+      }
+      async function loadRegistrations() {
+        if (!userId) { registrations = []; updateCounts(); return; }
+        try { registrations = await api('/me/registrations?user_id=' + encodeURIComponent(userId)); }
+        catch (error) { registrations = []; toast(error.message); }
+        updateCounts(); renderEvents();
+      }
+      async function loadAll() { updateIdentity(); await loadEvents(); await loadRegistrations(); }
+      function updateCounts() { $('event-total').textContent = events.length; $('rsvp-total').textContent = registrations.length; }
+      function matchingEvents() {
+        return events.filter((event) => {
+          const status = String(event.status || 'upcoming').toLowerCase();
+          const matchFilter = filter === 'all' || status === filter;
+          const matchQuery = !query || String(event.title || '').toLowerCase().includes(query) || status.includes(query);
+          return matchFilter && matchQuery;
+        });
+      }
+      function renderEvents() {
+        const list = matchingEvents();
+        $('events').innerHTML = list.length ? list.map((event, index) => {
+          const isRegistered = registrations.some((r) => r.event_id === event.id);
+          const limit = event.capacity == null ? 'No capacity limit' : `${event.capacity} seats`;
+          return `<article class="event-card"><div class="event-art">${escapeHtml(event.status || 'Campus event')}</div><div class="event-body"><span class="tag">${escapeHtml(event.status || 'upcoming')}</span><h3>${escapeHtml(event.title)}</h3><p>Find your people and make a little room for something new.</p><div class="event-meta"><span>${limit}</span><span>${escapeHtml(String(event.id).slice(0, 8))}</span></div><div class="event-bottom"><span class="status">${event.capacity == null ? 'Open to all' : 'Limited seats'}</span><button class="btn ${isRegistered ? 'secondary' : ''}" data-register="${escapeHtml(event.id)}" ${isRegistered ? 'disabled' : ''}>${isRegistered ? 'Registered ✓' : 'Register'}</button></div></div></article>`;
+        }).join('') : '<div class="empty">No events match that search yet.<br><small>Try another filter or check back soon.</small></div>';
+        document.querySelectorAll('[data-register]').forEach((button) => button.addEventListener('click', () => register(button.dataset.register, button)));
+        updateCounts();
+      }
+      async function register(eventId, button) {
+        if (!userId) { toast('Add your user UUID first.'); setUserId(); return; }
+        button.disabled = true;
+        try { await api('/registrations', { method: 'POST', body: JSON.stringify({ user_id: userId, event_id: eventId }) }); toast('You’re registered. See you there!'); await loadAll(); }
+        catch (error) { toast(error.message); button.disabled = false; }
+      }
+      function renderOrganizerEvents() {
+        const own = events.filter((event) => event.organizer_id === userId);
+        $('organizer-events').innerHTML = own.length ? own.map((event) => `<article class="event-card"><div class="event-art">${escapeHtml(event.status || 'Campus event')}</div><div class="event-body"><span class="tag">${escapeHtml(event.status || 'upcoming')}</span><h3>${escapeHtml(event.title)}</h3><div class="event-meta"><span>${event.capacity == null ? 'No capacity limit' : `${event.capacity} seats`}</span><span>${escapeHtml(String(event.id).slice(0, 8))}</span></div><div class="event-bottom"><span class="status">Your event</span><button class="btn secondary" data-attendees="${escapeHtml(event.id)}" data-title="${escapeHtml(event.title)}">View attendees</button></div></div></article>`).join('') : `<div class="empty">${userId ? 'No events found for this organizer ID.' : 'Set your user ID to see your events.'}</div>`;
+        document.querySelectorAll('[data-attendees]').forEach((button) => button.addEventListener('click', () => loadAttendees(button.dataset.attendees, button.dataset.title)));
+      }
+      async function loadAttendees(id, title) {
+        if (!userId) return toast('Add your organizer user UUID first.');
+        try {
+          const people = await api(`/events/${encodeURIComponent(id)}/registrations?organizer_id=${encodeURIComponent(userId)}`);
+          $('attendees-title').textContent = `Attendees · ${title}`; $('attendees-panel').classList.remove('hide');
+          $('attendees-list').innerHTML = people.length ? `<div class="table-wrap"><table><thead><tr><th>Email</th><th>Role</th><th>Registered</th></tr></thead><tbody>${people.map((person) => `<tr><td>${escapeHtml(person.user?.email || person.user_id)}</td><td>${escapeHtml(person.user?.role || '—')}</td><td>${escapeHtml(person.created_at || '—')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="help">No registrations yet.</p>';
+          $('attendees-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (error) { toast(error.message); }
+      }
+      $('create-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!userId) return toast('Set your organizer user UUID first.');
+        const submit = event.submitter; submit.disabled = true;
+        try {
+          const capacityRaw = $('event-capacity').value;
+          await api('/events', { method: 'POST', body: JSON.stringify({ organizer_id: userId, title: $('event-title').value.trim(), capacity: capacityRaw ? Number(capacityRaw) : null, status: $('event-status').value }) });
+          event.target.reset(); toast('Your event is live.'); await loadAll();
+        } catch (error) { toast(error.message); }
+        finally { submit.disabled = false; }
+      });
+      function renderMyRegistrations() {
+        $('my-panel').classList.remove('hide');
+        $('my-list').innerHTML = registrations.length ? `<div class="table-wrap"><table><thead><tr><th>Event</th><th>Status</th><th>Capacity</th></tr></thead><tbody>${registrations.map((row) => `<tr><td>${escapeHtml(row.event?.title || row.event_id)}</td><td>${escapeHtml(row.event?.status || '—')}</td><td>${row.event?.capacity ?? 'No limit'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="help">No registrations yet.</p>';
+        $('my-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function renderReport() {
+        const upcoming = events.filter((e) => (e.status || 'upcoming').toLowerCase() === 'upcoming').length;
+        const open = events.filter((e) => (e.status || '').toLowerCase() === 'open').length;
+        $('report-stats').innerHTML = [['Total events', events.length], ['Upcoming', upcoming], ['Open now', open]].map(([label, value]) => `<div class="stat"><small>${label}</small><strong>${value}</strong></div>`).join('');
+        $('report-list').innerHTML = events.length ? `<table><thead><tr><th>Event</th><th>Status</th><th>Capacity</th><th>Organizer</th></tr></thead><tbody>${events.map((e) => `<tr><td>${escapeHtml(e.title)}</td><td>${escapeHtml(e.status || 'upcoming')}</td><td>${e.capacity ?? 'No limit'}</td><td><span title="Organizer ID">${escapeHtml(String(e.organizer_id || '').slice(0, 12))}</span></td></tr>`).join('')}</tbody></table>` : '<p class="help">No events to report yet.</p>';
+      }
+      $('role').value = role;
+      $('role').addEventListener('change', (event) => toggleRole(event.target.value));
+      $('edit-id').addEventListener('click', setUserId);
+      $('hero-action').addEventListener('click', () => $('student-view').scrollIntoView({ behavior: 'smooth' }));
+      $('my-rsvps').addEventListener('click', () => userId ? renderMyRegistrations() : (toast('Set your user UUID first.'), setUserId()));
+      $('refresh-report').addEventListener('click', loadAll);
+      $('search').addEventListener('input', (event) => { query = event.target.value.trim().toLowerCase(); renderEvents(); });
+      $('filters').addEventListener('click', (event) => { const button = event.target.closest('[data-filter]'); if (!button) return; filter = button.dataset.filter; document.querySelectorAll('.filter').forEach((item) => item.classList.toggle('active', item === button)); renderEvents(); });
+      updateIdentity(); toggleRole(role);
+    })();
+  </script>
+</body>
+</html>
