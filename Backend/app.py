@@ -1,7 +1,6 @@
 import os
-from pathlib import Path
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request
 from postgrest import APIError
 from supabase import Client, create_client
 from dotenv import load_dotenv
@@ -9,7 +8,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app = Flask(__name__)
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "Frontend"
 
 supabase_url = os.environ.get("SUPABASE_URL")
 supabase_key = os.environ.get("SUPABASE_PUBLISHABLE_KEY")
@@ -39,7 +37,13 @@ def database_error(error):
 
 @app.route("/", methods=["GET"])
 def index():
-    return send_from_directory(FRONTEND_DIR, "index.html")
+    return jsonify({"message": "Campus Connect API", "endpoints": [
+        "GET /api/events",
+        "GET /api/events/<id>",
+        "POST /api/registrations",
+        "GET /api/me/registrations?user_id=<uuid>",
+        "GET /api/events/<id>/registrations?organizer_id=<uuid>",
+    ]})
 
 
 @app.route("/api/events", methods=["GET"])
@@ -64,44 +68,6 @@ def event_details(event_id):
         if not response.data:
             return api_error("Event not found.", 404)
         return jsonify(response.data[0]), 200
-    except APIError as error:
-        return database_error(error)
-
-
-@app.route("/api/events", methods=["POST"])
-def create_event():
-    payload = request.get_json(silent=True)
-    if not isinstance(payload, dict):
-        return api_error("Request body must be a JSON object.", 400)
-
-    organizer_id = payload.get("organizer_id")
-    title = payload.get("title")
-    capacity = payload.get("capacity")
-    if not organizer_id or not isinstance(title, str) or not title.strip():
-        return api_error("organizer_id and a non-empty title are required.", 400)
-    if capacity is not None and (not isinstance(capacity, int) or capacity < 1):
-        return api_error("capacity must be a positive whole number.", 400)
-
-    try:
-        user_response = (
-            supabase.table("users")
-            .select("id")
-            .eq("id", organizer_id)
-            .limit(1)
-            .execute()
-        )
-        if not user_response.data:
-            return api_error("Organizer user not found.", 404)
-
-        event = {
-            "organizer_id": organizer_id,
-            "title": title.strip(),
-            "status": payload.get("status") or "upcoming",
-        }
-        if capacity is not None:
-            event["capacity"] = capacity
-        created = supabase.table("events").insert(event).execute()
-        return jsonify(created.data[0]), 201
     except APIError as error:
         return database_error(error)
 
